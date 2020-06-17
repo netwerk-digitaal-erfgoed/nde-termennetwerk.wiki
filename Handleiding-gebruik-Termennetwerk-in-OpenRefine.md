@@ -1,0 +1,7 @@
+
+## Reconciliation van termen op twee manieren
+
+Deze handleiding beschrijft hoe het NDE [[Termennetwerk||https://www.netwerkdigitaalerfgoed.nl/kennis-en-voorzieningen/digitaal-erfgoed-bruikbaar/termennetwerk/]] benut kan worden in [[OpenRefine|https://openrefine.org/]]. Er worden twee manieren van reconciliation beschreven waarmee termen gematched kunnen worden tegen een terminologiebron, oftewel om te komen van “strings naar links”:
+
+1. via (het prototype van) de [[GraphQL API van het Termennetwerk|handleiding_gebruik_termennetwerk_in_openrefine_graphql_api]]
+2. via (het proof-of-concept van) de [[Reconciliation API van het Termennetwerk|handleiding_gebruik_termennetwerk_in_openrefine_reconciliation_api]] 
