@@ -9,7 +9,7 @@ Om termen te matchen en de URI van de term in de eigen dataset te krijgen, dient
 
 > Het is mogelijk om meerdere terminologiebronnen in één keer te bevragen via het Termennetwerk. Het verwerken van het antwoord is hierdoor wel complexer. Om deze reden wordt er in deze handleiding vanuit gegaan dat je een keuze maakt voor één terminologiebron die doorzoekt wordt.
 
-Er is ook een [gebruikersinterface bij de GraphQL API van het Termennetwerk](http://demo.netwerkdigitaalerfgoed.nl:8080/static/graphiql/) beschikbaar. Op basis van de voorbeelden in de bijlage kun je via de gebruikersinterface een query opstellen die een zoekwoord in de door jouw gewenste terminologiebronnen zoekt en de gewenste velden retourneert.
+Er is ook een [gebruikersinterface bij de GraphQL API van het Termennetwerk](http://demo.netwerkdigitaalerfgoed.nl:8080/static/graphiql/) beschikbaar. Op basis van de voorbeelden in de bijlage kun je via de gebruikersinterface een query opstellen die een zoekwoord in de door jouw gewenste terminologiebronnen zoekt en de gewenste velden retourneert. Bekijk ook zeker de [voorbeeldqueries](https://github.com/knaw-huc/nde-termennetwerk#queries) ter inspiratie.
 
 De volgende terminologiebronnen zijn doorzoeken (uit te proberen via de [demonstrator van het Termennetwerk](http://demo.netwerkdigitaalerfgoed.nl/termennetwerk/nl)):
 
@@ -102,6 +102,62 @@ Als je de expressie invult in het Expression veld wordt het resultaat in het Pre
 3. Klik op OK. OpenRefine gaat nu al die samengestelde aanroepen ook daadwerkelijk doen en bevraagt het Termennetwerk voor alle waarden. Als dit proces klaar is (kan even duren!) dan zie je een nieuwe kolom met het resultaat van de API aanroepen: data in JSON formaat.
 
 > JavaScript Object Notation (JSON), is een gestandaardiseerd gegevensformaat. JSON maakt gebruik van voor de mens leesbare tekst in de vorm van data-objecten die bestaan uit een of meer attributen met bijbehorende waarden. Het wordt hoofdzakelijk gebruikt voor uitwisseling van data tussen server en webapplicatie, als een alternatief voor XML.
+
+Om je een gevoel te geven voor de JSON die de GraphQL API oplevert, hier een voorbeeld van de aanroep [http://demo.netwerkdigitaalerfgoed.nl:8080/nde/graphql?query%20%7B%0A%20%20terms(match%3A"fiets"%20dataset%3A%5B"wikidata"%5D)%20%7B%20dataset%20terms%20%7Buri%20prefLabel%20altLabel%7D%20%7D%0A%7D%0A](http://demo.netwerkdigitaalerfgoed.nl:8080/nde/graphql?query%20%7B%0A%20%20terms(match%3A"fiets"%20dataset%3A%5B"wikidata"%5D)%20%7B%20dataset%20terms%20%7Buri%20prefLabel%20altLabel%7D%20%7D%0A%7D%0A) waarmee via de GraphQL API het Termennetwerk gevraagd “fiets” op te zoeken in Wikidata en de uri, prefLabel en altLabel te retourneren. Het resultaat (in JSON) ziet er als volgt uit:
+
+
+```
+{
+  "data": {
+    "terms": [
+      {
+        "dataset": "wikidata",
+        "terms": [
+          {
+            "uri": "http://www.wikidata.org/entity/Q87184725",
+            "prefLabel": [
+              "Fiets"
+            ],
+            "altLabel": [
+              "Fiets"
+            ]
+          },
+          {
+            "uri": "http://www.wikidata.org/entity/Q1854934",
+            "prefLabel": [
+              "Fietsersbond"
+            ],
+            "altLabel": [
+              "Fietsersbond"
+            ]
+          },
+          {
+            "uri": "http://www.wikidata.org/entity/Q2092934",
+            "prefLabel": [
+              "Fietsflat"
+            ],
+            "altLabel": [
+              "Fietsflat"
+            ]
+          },
+          {
+            "uri": "http://www.wikidata.org/entity/Q24056059",
+            "prefLabel": [
+              "Fietsende vrouwen"
+            ],
+            "altLabel": [
+              "Fietsende vrouwen"
+            ]
+          },
+[...]
+        ]
+      }
+    ]
+  }
+}
+```
+
+
 
 In de volgende stap gaan we specifieke waarden - de URI van de gevonden term - uit de JSON extraheren (wederom met een GREL expressie) en slaan deze in een nieuwe kolom op.
 
