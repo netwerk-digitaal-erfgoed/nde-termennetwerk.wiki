@@ -1,3 +1,11 @@
+***
+
+### Let op: deze pagina is gearchiveerd en wordt niet meer bijgewerkt (ook niet de niet meer werkende links).
+### Een handleiding en alle Reconcilition API links per termenbron vind je op de up-to-date pagina https://termennetwerk.netwerkdigitaalerfgoed.nl/reconciliation
+
+***
+
+
 OpenRefine biedt een reconciliatie functie waarmee je de waardes in een kolom kan omzetten "van strings naar links". Bovenop de API van het prototype van het Termennetwerk is nu een (proof-of-concept van een) [Reconciliation Service API](https://reconciliation-api.github.io/specs/latest/) gemaakt die binnen OpenRefine gebruikt kan worden.
 
 Het voordeel van deze werkwijze is dat er geen GraphQL query via GREL expressie samengesteld hoeft te worden en meerdere matches getoond worden. OpenRefine biedt bij Reconciliatie de mogelijkheid om de “juiste” te selecteren. Nadeel van deze werkwijze (op dit moment) is dat er maar één terminologiebron per keer doorzocht kan worden.
